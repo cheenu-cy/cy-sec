@@ -1,0 +1,68 @@
+name: Learning task
+description: Create a focused learning task with a clear completion condition.
+title: "[LEARN] "
+labels:
+  - learning
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: Example: Authentication, IDOR, SQL injection, API reconnaissance.
+      placeholder: Skill name
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Phase
+      options:
+        - "02 — Web Security"
+        - "03 — API Security"
+        - Project
+        - Revision
+    validations:
+      required: true
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Difficulty
+      description: Used by the local tracker for weighted progress.
+      options:
+        - Beginner (1 point)
+        - Intermediate (2 points)
+        - Advanced (3 points)
+    validations:
+      required: true
+  - type: textarea
+    id: learning_objective
+    attributes:
+      label: What will I learn?
+      description: Write a specific, testable objective.
+      placeholder: Explain how session fixation occurs and identify the missing session rotation.
+    validations:
+      required: true
+  - type: textarea
+    id: completion_criteria
+    attributes:
+      label: Definition of done
+      description: What evidence proves this task is complete?
+      placeholder: Solve one authorized lab independently and write a short root-cause and remediation note.
+    validations:
+      required: true
+  - type: input
+    id: resource
+    attributes:
+      label: Learning resource
+      placeholder: https://portswigger.net/web-security/...
+  - type: input
+    id: due_date
+    attributes:
+      label: Target date
+      description: Optional, YYYY-MM-DD.
+      placeholder: "2026-12-07"
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence / notes
+      description: Add the report path, commit, lab name or implementation link after completion.

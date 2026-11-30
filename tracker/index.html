@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>CY-SEC | Learning Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#080d17;--panel:#101a2b;--panel2:#142239;--line:#263750;--text:#e7eef9;--muted:#92a4bd;--blue:#48a8ff;--cyan:#41d5d0;--green:#42d392;--amber:#f2bd55;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#102849 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:32px 20px 60px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:26px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.title{font-size:clamp(28px,5vw,42px);line-height:1.08;margin:6px 0}.sub{color:var(--muted);max-width:680px;margin:8px 0}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:10px;font-weight:700}.btn.primary{background:linear-gradient(135deg,#168bdb,#1769c2);border-color:#238fe0}.btn:hover{filter:brightness(1.12)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}.card,.section{background:linear-gradient(180deg,rgba(18,30,49,.96),rgba(13,23,39,.96));border:1px solid var(--line);border-radius:15px}.stat{padding:17px}.stat .label{color:var(--muted);font-size:12px}.stat .value{font-size:28px;font-weight:800;margin-top:5px}.stat small{display:block;color:var(--muted)}.section{padding:19px;margin-top:17px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.section h2{font-size:17px;margin:0}.muted{color:var(--muted)}.bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.skill{padding:13px;background:#0c1728;border:1px solid #22344d;border-radius:12px}.skill-top{display:flex;justify-content:space-between;gap:10px;font-weight:700}.track{height:8px;background:#25364d;border-radius:99px;overflow:hidden;margin:10px 0 5px}.fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px}.skill small{color:var(--muted)}.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}.field{background:#0a1423;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px;min-width:0}.filters .field{flex:1;min-width:150px}.task-list{display:grid;gap:9px}.task{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:13px;background:#0c1728;border:1px solid #22344d;border-radius:12px}.task.done{opacity:.68}.task.done .task-title{text-decoration:line-through}.check{width:19px;height:19px;accent-color:var(--green);margin-top:3px}.task-title{font-weight:750}.meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px;color:var(--muted);font-size:12px}.pill{border:1px solid #344a66;border-radius:99px;padding:2px 8px}.pill.done{color:var(--green);border-color:#25654d}.task-actions{display:flex;gap:6px}.icon-btn{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 9px}.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed #344a66;border-radius:12px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.form-grid label{display:grid;gap:5px;color:var(--muted);font-size:12px;font-weight:700}.form-grid .full{grid-column:1/-1}.form-grid input,.form-grid select,.form-grid textarea{width:100%}.form-grid textarea{min-height:70px;resize:vertical}.footer{margin-top:18px;color:var(--muted);font-size:12px}.notice{padding:10px 12px;border-radius:9px;background:#112b38;color:#a8e7e1;border:1px solid #1c5960;margin:10px 0;font-size:13px}.hidden{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.top{display:block}.actions{margin-top:16px}.bars{grid-template-columns:1fr}}
+@media(max-width:520px){.wrap{padding:22px 13px}.grid{gap:8px}.stat{padding:13px}.stat .value{font-size:23px}.task{grid-template-columns:auto 1fr}.task-actions{grid-column:2}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+ <div><div class="eyebrow">CY-SEC / PERSONAL LEARNING SYSTEM</div><h1 class="title">Learning Tracker</h1><p class="sub">Create specific study tasks, assign them to skills, record evidence and watch weighted completion update automatically.</p></div>
+ <div class="actions"><button class="btn" id="exportBtn">Export backup</button><button class="btn" id="importBtn">Import backup</button><input id="importFile" type="file" accept="application/json" class="hidden"><button class="btn primary" id="focusAdd">＋ Add task</button></div>
+</header>
+<div class="notice">Progress measures assigned task points completed. It is a planning metric, not a claim of verified skill mastery. Add an evidence link or note before marking a task complete.</div>
+<section class="grid" aria-label="Overview">
+ <div class="card stat"><div class="label">OVERALL COMPLETION</div><div class="value" id="overall">0%</div><small id="overallDetail">0 of 0 points</small></div>
+ <div class="card stat"><div class="label">TASKS COMPLETED</div><div class="value" id="completed">0</div><small id="taskDetail">0 assigned</small></div>
+ <div class="card stat"><div class="label">ACTIVE SKILLS</div><div class="value" id="skillCount">0</div><small>Skills with assigned tasks</small></div>
+ <div class="card stat"><div class="label">OPEN TASKS</div><div class="value" id="openCount">0</div><small>Remaining tasks</small></div>
+</section>
+<section class="section">
+ <div class="section-head"><h2>Skill measures</h2><span class="muted" id="skillSummary">Calculated from task weights</span></div>
+ <div class="bars" id="skills"><div class="empty">Add a task and assign a skill to create your first skill measure.</div></div>
+</section>
+<section class="section" id="taskSection">
+ <div class="section-head"><h2>Learning tasks</h2><span class="muted" id="visibleCount">0 tasks</span></div>
+ <div class="filters">
+  <input class="field" id="search" placeholder="Search tasks or skills">
+  <select class="field" id="phaseFilter"><option value="">All phases</option><option>02 — Web Security</option><option>03 — API Security</option><option>Project</option><option>Revision</option></select>
+  <select class="field" id="statusFilter"><option value="">All statuses</option><option value="open">Open</option><option value="done">Completed</option></select>
+  <select class="field" id="skillFilter"><option value="">All skills</option></select>
+ </div>
+ <div class="task-list" id="tasks"><div class="empty">No tasks yet. Add your first learning task.</div></div>
+</section>
+<section class="section" id="formSection">
+ <div class="section-head"><h2 id="formTitle">Create a learning task</h2><span class="muted">Difficulty defines weight</span></div>
+ <form id="taskForm" class="form-grid">
+  <label>Task title<input class="field" id="title" required maxlength="120" placeholder="e.g. Complete JWT signature validation labs"></label>
+  <label>Skill<input class="field" id="skill" required list="skillOptions" maxlength="60" placeholder="e.g. JWT Security"><datalist id="skillOptions"></datalist></label>
+  <label>Phase<select class="field" id="phase"><option>02 — Web Security</option><option>03 — API Security</option><option>Project</option><option>Revision</option></select></label>
+  <label>Difficulty<select class="field" id="difficulty"><option value="1">Beginner · 1 point</option><option value="2" selected>Intermediate · 2 points</option><option value="3">Advanced · 3 points</option></select></label>
+  <label>Due date (optional)<input class="field" id="due" type="date"></label>
+  <label>Resource URL (optional)<input class="field" id="resource" type="url" placeholder="https://..."></label>
+  <label class="full">Completion criteria / evidence<textarea class="field" id="evidence" placeholder="What must be demonstrated before this task is complete? Add a lab name, report path or commit link."></textarea></label>
+  <div class="actions full"><button type="submit" class="btn primary" id="saveBtn">Add task</button><button type="button" class="btn hidden" id="cancelEdit">Cancel edit</button></div>
+ </form>
+</section>
+<p class="footer">Data is stored in this browser using localStorage. Export a JSON backup regularly. Import replaces the current local task list. GitHub does not automatically sync browser data.</p>
+</main>
+<script>
+(() => {
+const KEY='cysec-learning-tracker-v1';
+let tasks=load(), editingId=null;
+const $=id=>document.getElementById(id);
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+function save(){localStorage.setItem(KEY,JSON.stringify(tasks));render()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function points(t){return Number(t.difficulty)||1}
+function pct(done,total){return total?Math.round(done/total*100):0}
+function render(){
+ const total=tasks.reduce((n,t)=>n+points(t),0),earned=tasks.filter(t=>t.done).reduce((n,t)=>n+points(t),0),done=tasks.filter(t=>t.done).length;
+ $('overall').textContent=pct(earned,total)+'%';$('overallDetail').textContent=earned+' of '+total+' weighted points';
+ $('completed').textContent=done;$('taskDetail').textContent=tasks.length+' assigned';$('skillCount').textContent=new Set(tasks.map(t=>t.skill.trim()).filter(Boolean)).size;$('openCount').textContent=tasks.length-done;
+ const grouped={};tasks.forEach(t=>{const s=t.skill.trim()||'Unassigned';(grouped[s]??=[]).push(t)});
+ $('skills').innerHTML=Object.keys(grouped).sort().map(name=>{const list=grouped[name],all=list.reduce((n,t)=>n+points(t),0),got=list.filter(t=>t.done).reduce((n,t)=>n+points(t),0),p=pct(got,all);return '<div class="skill"><div class="skill-top"><span>'+esc(name)+'</span><span>'+p+'%</span></div><div class="track"><div class="fill" style="width:'+p+'%"></div></div><small>'+got+'/'+all+' points · '+list.filter(t=>t.done).length+'/'+list.length+' tasks completed</small></div>'}).join('')||'<div class="empty">Add a task and assign a skill to create your first skill measure.</div>';
+ $('skillSummary').textContent=Object.keys(grouped).length+' skills · weighted completion';
+ const skills=[...new Set(tasks.map(t=>t.skill).filter(Boolean))].sort(),selected=$('skillFilter').value;
+ $('skillFilter').innerHTML='<option value="">All skills</option>'+skills.map(s=>'<option>'+esc(s)+'</option>').join('');$('skillFilter').value=skills.includes(selected)?selected:'';
+ $('skillOptions').innerHTML=skills.map(s=>'<option value="'+esc(s)+'"></option>').join('');
+ const q=$('search').value.toLowerCase(),phase=$('phaseFilter').value,status=$('statusFilter').value,skill=$('skillFilter').value;
+ const shown=tasks.filter(t=>(!q||(t.title+' '+t.skill+' '+(t.evidence||'')).toLowerCase().includes(q))&&(!phase||t.phase===phase)&&(!status||(status==='done')===!!t.done)&&(!skill||t.skill===skill)).sort((a,b)=>Number(a.done)-Number(b.done)||(a.due||'9999').localeCompare(b.due||'9999'));
+ $('visibleCount').textContent=shown.length+' tasks';
+ $('tasks').innerHTML=shown.map(t=>'<article class="task '+(t.done?'done':'')+'"><input class="check" type="checkbox" data-toggle="'+t.id+'" '+(t.done?'checked':'')+' aria-label="Mark task complete"><div><div class="task-title">'+esc(t.title)+'</div><div class="meta"><span class="pill">'+esc(t.skill)+'</span><span class="pill">'+esc(t.phase)+'</span><span class="pill">'+({1:'Beginner · 1 pt',2:'Intermediate · 2 pts',3:'Advanced · 3 pts'}[points(t)])+'</span>'+(t.done?'<span class="pill done">Completed</span>':'<span class="pill">Open</span>')+(t.due?'<span>Due '+esc(t.due)+'</span>':'')+'</div>'+(t.evidence?'<div class="meta">'+esc(t.evidence)+'</div>':'')+(t.resource?'<div class="meta"><a href="'+esc(t.resource)+'" target="_blank" rel="noopener">Open resource ↗</a></div>':'')+'</div><div class="task-actions"><button class="icon-btn" data-edit="'+t.id+'" aria-label="Edit task">Edit</button><button class="icon-btn" data-delete="'+t.id+'" aria-label="Delete task">Delete</button></div></article>').join('')||'<div class="empty">No matching tasks. Change the filters or add a task.</div>';
+}
+function resetForm(){editingId=null;$('taskForm').reset();$('difficulty').value='2';$('formTitle').textContent='Create a learning task';$('saveBtn').textContent='Add task';$('cancelEdit').classList.add('hidden')}
+function editTask(id){const t=tasks.find(x=>x.id===id);if(!t)return;editingId=id;$('title').value=t.title;$('skill').value=t.skill;$('phase').value=t.phase;$('difficulty').value=String(t.difficulty);$('due').value=t.due||'';$('resource').value=t.resource||'';$('evidence').value=t.evidence||'';$('formTitle').textContent='Edit learning task';$('saveBtn').textContent='Save changes';$('cancelEdit').classList.remove('hidden');$('formSection').scrollIntoView({behavior:'smooth'})}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();const data={title:$('title').value.trim(),skill:$('skill').value.trim(),phase:$('phase').value,difficulty:Number($('difficulty').value),due:$('due').value,resource:$('resource').value.trim(),evidence:$('evidence').value.trim()};if(!data.title||!data.skill)return;if(editingId){tasks=tasks.map(t=>t.id===editingId?{...t,...data}:t)}else{tasks.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),...data,done:false,createdAt:new Date().toISOString()})}resetForm();save()});
+$('cancelEdit').addEventListener('click',resetForm);
+$('focusAdd').addEventListener('click',()=>$('formSection').scrollIntoView({behavior:'smooth'}));
+$('tasks').addEventListener('change',e=>{const id=e.target.dataset.toggle;if(!id)return;tasks=tasks.map(t=>t.id===id?{...t,done:e.target.checked,completedAt:e.target.checked?new Date().toISOString():null}:t);save()});
+$('tasks').addEventListener('click',e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete;if(edit)editTask(edit);if(del&&confirm('Delete this task?')){tasks=tasks.filter(t=>t.id!==del);save()}});
+['search','phaseFilter','statusFilter','skillFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+$('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),tasks},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cysec-tracker-backup.json';a.click();URL.revokeObjectURL(a.href)});
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text()),incoming=Array.isArray(data)?data:data.tasks;if(!Array.isArray(incoming)||!incoming.every(t=>t.title&&t.skill))throw new Error('Invalid task backup');if(confirm('Import will replace your current tasks. Continue?')){tasks=incoming;save()}}catch(err){alert('Could not import backup: '+err.message)}e.target.value=''});
+render();
+})();
+</script>
+</body>
+</html>
